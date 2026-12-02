@@ -1,4 +1,73 @@
-﻿fun concat(x,y) =
+﻿open Math;
+
+(*First Examples*)
+
+3;
+
+3+2;
+
+sqrt(2.0);
+
+(*boolean, andalso, orelse*)
+
+not(true);
+true andalso false;
+true orelse false;
+
+(*Binding Names*)
+
+val three = 3;
+three = 3;
+
+val five = 3+2;
+three + five;
+
+(*double Function*)
+
+fun double(x) = 2*x;
+
+double(2);
+double(222);
+double(333333);
+
+(*max Function*)
+
+fun max(x:int,y:int,z:int) =
+if ((x>y) andalso (x>z)) then x
+else (if (y>z) then y else z);
+
+max(2,3,4);
+max(3,2,2);
+max(1000000000,0,1);
+
+(*factorial Function*)
+
+fun factorial(x) = if x=0 then 1
+else x*factorial(x-1);
+
+factorial(5);
+factorial(10);
+(*The limit on the online compiler*)
+factorial(12);
+
+(*greatest common divisor (gcd) Function*)
+
+fun gcd(m,n):int = if m=n then n
+else if m>n then gcd(m-n,n)
+else gcd(m,n-m);
+
+gcd(12,30);
+gcd(1,20);
+gcd(126,2357);
+
+(*Tuple*)
+(*Can be different types*)
+val t1 = (1,2,3);
+val t2 = (4,(5.0,6));
+val t3 = (7,8.0,"nine");
+
+
+fun concat(x,y) =
 if x=[]
 then y
 else hd(x)::concat(tl(x),y);
